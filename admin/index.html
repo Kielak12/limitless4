@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel admina — Limitless Web</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/logo.svg">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="/#hero" aria-label="Limitless Web — strona główna">
+        <img src="assets/logo.svg" alt="" width="36" height="36" loading="eager">
+        <span>Limitless <strong>Web</strong></span>
+      </a>
+      <nav class="nav" aria-label="Główne">
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="Otwórz menu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+        <ul id="nav-list" class="nav-list">
+          <li><a href="/#oferta">Oferta</a></li>
+          <li><a href="/#proces">Jak pracujemy</a></li>
+          <li><a href="/#realizacje">Realizacje</a></li>
+          <li><a href="/#opinie">Opinie</a></li>
+          <li><a href="/#cennik">Warianty</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a class="btn btn-primary btn-small" href="/#kontakt">Wyceń projekt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="container" style="padding-top:120px;padding-bottom:80px">
+    <section class="section">
+      <h1 class="section-title">Panel admina</h1>
+      <p class="muted" style="margin-top:-8px">Dane z formularza „Wyceń projekt”. Wejdź używając <strong>loginu</strong> i <strong>hasła</strong>: <code>123</code>.</p>
+
+      <div id="login-card" class="card" style="max-width:520px;margin:24px 0;display:none">
+        <h2 class="h3">Zaloguj się</h2>
+        <form id="admin-login-form" class="form-card">
+          <div class="two-col">
+            <div>
+              <label>Login</label>
+              <input type="password" id="admin-user" placeholder="123" required>
+            </div>
+            <div>
+              <label>Hasło</label>
+              <input type="password" id="admin-pass" placeholder="123" required>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Zaloguj</button>
+          <p id="admin-login-status" class="muted" style="margin-top:8px"></p>
+        </form>
+      </div>
+
+      <div id="panel" style="display:none">
+        <div class="card" style="margin:24px 0">
+          <div class="flex" style="gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+            <div class="flex" style="gap:12px;align-items:center">
+              <h2 class="h3" style="margin:0">Wnioski</h2>
+              <span id="count-badge" class="badge">0</span>
+            </div>
+            <div class="flex" style="gap:8px">
+              <button id="refresh-btn" class="btn btn-secondary">Odśwież</button>
+              <button id="logout-btn" class="btn btn-outline">Wyloguj</button>
+            </div>
+          </div>
+          <div class="table-wrap" style="overflow:auto;margin-top:12px">
+            <table class="table" id="quotes-table" aria-label="Lista wniosków">
+              <thead>
+                <tr>
+                  <th>ID</th><th>Data</th><th>Imię i nazwisko</th><th>Email</th><th>Telefon</th><th>Firma</th><th>Strona</th><th>Plan</th><th>Wiadomość</th><th>Akcje</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/script.js" defer></script>
+  <script src="./admin.js" defer></script>
+</body>
+</html>
